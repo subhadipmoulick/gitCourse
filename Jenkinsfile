@@ -2,16 +2,17 @@ pipeline {
     agent { 
         node {
             label 'docker-agent-python'
-            }
-      }
-    
+        }
+    }
+
     stages {
         stage('Build') {
             steps {
                 echo "Building.."
                 sh '''
                 cd MyApp
-                pip install -r requirements.txt
+                python3 -m venv venv
+                venv/bin/pip install -r requirements.txt
                 '''
             }
         }
@@ -20,8 +21,8 @@ pipeline {
                 echo "Testing.."
                 sh '''
                 cd MyApp
-                python3 hello.py
-                python3 hello.py --name=Subhadip
+                venv/bin/python hello.py
+                venv/bin/python hello.py --name=Subhadip
                 '''
             }
         }
